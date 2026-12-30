@@ -16,6 +16,8 @@ import com.powsybl.iidm.network.extensions.GeneratorStartup;
 import com.powsybl.iidm.network.extensions.IdentifiableShortCircuit;
 import com.powsybl.iidm.network.extensions.StandbyAutomaton;
 import com.powsybl.iidm.network.impl.extensions.IdentifiableShortCircuitImpl;
+import com.powsybl.iidm.network.regulation.RegulationMode;
+import com.powsybl.iidm.network.regulation.VoltageRegulation;
 import org.gridsuite.filter.data.DataType;
 import org.gridsuite.filter.utils.expertfilter.FieldType;
 import org.gridsuite.filter.utils.expertfilter.OperatorType;
@@ -2029,7 +2031,10 @@ class NumberExpertRuleTest {
         when(twoWindingsTransformer.getTerminal2()).thenReturn(terminal);
         // RatioTapChanger fields
         RatioTapChanger ratioTapChanger = mock(RatioTapChanger.class);
-        when(ratioTapChanger.getRegulatingTargetV()).thenReturn(13.0);
+        VoltageRegulation voltageRegulation = mock(VoltageRegulation.class);
+        when(voltageRegulation.getTargetValue()).thenReturn(13.0);
+        when(ratioTapChanger.isWithMode(RegulationMode.VOLTAGE)).thenReturn(true);
+        when(ratioTapChanger.getVoltageRegulation()).thenReturn(voltageRegulation);
         when(twoWindingsTransformer.getRatioTapChanger()).thenReturn(ratioTapChanger);
         // PhaseTapChanger fields
         PhaseTapChanger phaseTapChanger = mock(PhaseTapChanger.class);
@@ -2057,7 +2062,7 @@ class NumberExpertRuleTest {
 
         // RatioTapChanger fields
         RatioTapChanger ratioTapChanger1 = mock(RatioTapChanger.class);
-        when(ratioTapChanger1.getRegulatingTargetV()).thenReturn(Double.NaN);
+        when(ratioTapChanger1.isWithMode(RegulationMode.VOLTAGE)).thenReturn(false);
         when(twoWindingsTransformer1.getRatioTapChanger()).thenReturn(ratioTapChanger1);
 
         // null RatioTapChanger
@@ -2469,7 +2474,10 @@ class NumberExpertRuleTest {
         when(leg.getTerminal()).thenReturn(terminal);
         // RatioTapChanger fields
         RatioTapChanger ratioTapChanger = mock(RatioTapChanger.class);
-        when(ratioTapChanger.getRegulatingTargetV()).thenReturn(13.0);
+        VoltageRegulation voltageRegulation = mock(VoltageRegulation.class);
+        when(voltageRegulation.getTargetValue()).thenReturn(13.0);
+        when(ratioTapChanger.isWithMode(RegulationMode.VOLTAGE)).thenReturn(true);
+        when(ratioTapChanger.getVoltageRegulation()).thenReturn(voltageRegulation);
         when(leg.getRatioTapChanger()).thenReturn(ratioTapChanger);
         // PhaseTapChanger fields
         PhaseTapChanger phaseTapChanger = mock(PhaseTapChanger.class);
@@ -2501,7 +2509,7 @@ class NumberExpertRuleTest {
 
         // RatioTapChanger fields
         RatioTapChanger ratioTapChanger1 = mock(RatioTapChanger.class);
-        when(ratioTapChanger1.getRegulatingTargetV()).thenReturn(Double.NaN);
+        when(ratioTapChanger1.isWithMode(RegulationMode.VOLTAGE)).thenReturn(false);
         when(leg1.getRatioTapChanger()).thenReturn(ratioTapChanger1);
 
         // PhaseTapChanger fields

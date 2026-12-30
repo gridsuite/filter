@@ -11,6 +11,7 @@ import com.powsybl.iidm.network.*;
 import com.powsybl.iidm.network.extensions.GeneratorStartup;
 import com.powsybl.iidm.network.extensions.IdentifiableShortCircuit;
 import com.powsybl.iidm.network.extensions.StandbyAutomaton;
+import com.powsybl.iidm.network.regulation.RegulationMode;
 import com.powsybl.sld.builders.NetworkGraphBuilder;
 import com.powsybl.sld.layout.ImplicitCellDetector;
 import com.powsybl.sld.layout.LayoutParameters;
@@ -384,7 +385,8 @@ public final class ExpertFilterUtils {
             case RATIO_TARGET_V,
                  RATIO_TARGET_V1,
                  RATIO_TARGET_V2,
-                 RATIO_TARGET_V3 -> String.valueOf(ratioTapChanger.getRegulatingTargetV());
+                 RATIO_TARGET_V3 -> String.valueOf(ratioTapChanger.isWithMode(RegulationMode.VOLTAGE)
+                    ? ratioTapChanger.getVoltageRegulation().getTargetValue() : Double.NaN);
             case LOAD_TAP_CHANGING_CAPABILITIES,
                  LOAD_TAP_CHANGING_CAPABILITIES_1,
                  LOAD_TAP_CHANGING_CAPABILITIES_2,
